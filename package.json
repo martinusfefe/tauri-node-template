@@ -1,0 +1,39 @@
+{
+  "name": "tauri-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev:app": "vite ./src-vite",
+    "build:app": "tsc -p ./src-vite/tsconfig.json && vite build ./src-vite",
+    "preview:app": "vite preview ./src-vite",
+    "build:node:base": "esbuild ./src-node/src/index.ts --tsconfig=./src-node/tsconfig.json --bundle --platform=node --outfile=./dist/node/index.cjs --format=cjs",
+    "dev:node": "npm run build:node:base -- --watch",
+    "build:node": "npm run build:node:base -- --minify",
+    "dev": "concurrently \"npm:dev:*\" --kill-others",
+    "build": "npm run build:app && npm run build:node",
+    "tauri": "tauri",
+    "prepare:node": "ts-node ./scripts/includeNodeSidecar.ts"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-opener": "^2",
+    "@tauri-apps/plugin-shell": "~2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "@yao-pkg/pkg": "^6.6.0",
+    "concurrently": "^9.2.0",
+    "esbuild": "^0.25.9",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.4",
+    "vite-plugin-custom-tsconfig": "^1.0.4"
+  }
+}

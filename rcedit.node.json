@@ -1,0 +1,9 @@
+{
+        "versionStrings": {
+                "FileDescription": "Tauri Node",
+                "ProductName": "Tauri Node",
+                "CompanyName": "repka.dev"
+        },
+        "fileVersion": "1.0.0",
+        "productVersion": "1.0.0"
+}
